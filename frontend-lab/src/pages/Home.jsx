@@ -1,8 +1,34 @@
+import { Link } from 'react-router-dom';
+import { Button } from '../components/ui/Button.jsx';
+import { Card } from '../components/ui/Card.jsx';
+
 export default function Home() {
   return (
-    <section>
-      <h1>Frontend Lab</h1>
-      <p>React 19, React Router, Context, and custom hooks.</p>
+    <section className="space-y-8">
+      <div className="flex flex-col gap-6 rounded-card border border-line bg-surface p-6 md:flex-row md:items-center md:justify-between md:p-10">
+        <div className="max-w-xl">
+          <p className="mb-2 font-medium text-primary">Modern frontend engineering</p>
+          <h1 className="text-4xl font-bold md:text-5xl">Frontend Lab</h1>
+          <p className="mt-4 text-lg text-muted">React 19, React Router, Context, custom hooks, and a responsive design system.</p>
+        </div>
+        <Link to="/users">
+          <Button>Explore users</Button>
+        </Link>
+      </div>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] gap-4">
+        <Card>
+          <h2 className="text-xl font-semibold">Flexbox</h2>
+          <p className="mt-2 text-muted">Navigation and content alignment on one axis.</p>
+        </Card>
+        <Card>
+          <h2 className="text-xl font-semibold">Grid</h2>
+          <p className="mt-2 text-muted">Responsive, two-dimensional page and card layouts.</p>
+        </Card>
+        <Card>
+          <h2 className="text-xl font-semibold">Tokens</h2>
+          <p className="mt-2 text-muted">Shared CSS variables power light and dark themes.</p>
+        </Card>
+      </div>
     </section>
   );
 }
