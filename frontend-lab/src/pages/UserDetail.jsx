@@ -1,16 +1,25 @@
 import { Link, useParams } from 'react-router-dom';
 import { Button } from '../components/ui/Button.jsx';
 import { Card } from '../components/ui/Card.jsx';
-
-const users = [
-  { id: 1, name: 'Aarav Sharma', email: 'aarav@example.com' },
-  { id: 2, name: 'Niraj Bhattarai', email: 'niraj@example.com' },
-  { id: 3, name: 'Maya Patel', email: 'maya@example.com' },
-];
+import { useUser } from '../hooks/useUsers.js';
 
 export default function UserDetail() {
   const { id } = useParams();
-  const user = users.find((item) => item.id === Number(id));
+  const { data: user, isPending, isError, error, refetch } = useUser(id);
+
+  if (isPending) return <p role="status">Loading user…</p>;
+
+  if (isError) {
+    return (
+      <section className="space-y-4">
+        <p role="alert">Failed to load user: {error.message}</p>
+        <div className="flex gap-2">
+          <Button type="button" onClick={() => refetch()}>Retry</Button>
+          <Link to="/users"><Button variant="ghost">Back to users</Button></Link>
+        </div>
+      </section>
+    );
+  }
 
   if (!user) {
     return (
