@@ -1,8 +1,13 @@
+import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/ui/Button.jsx';
 import { Card } from '../components/ui/Card.jsx';
 
+const BuildInfoPanel = lazy(() => import('../components/BuildInfoPanel.jsx'));
+
 export default function Home() {
+  const [showBuildInfo, setShowBuildInfo] = useState(false);
+
   return (
     <section className="space-y-8">
       <div className="flex flex-col gap-6 rounded-card border border-line bg-surface p-6 md:flex-row md:items-center md:justify-between md:p-10">
@@ -14,6 +19,21 @@ export default function Home() {
         <Link to="/users">
           <Button>Explore users</Button>
         </Link>
+      </div>
+      <div className="space-y-3">
+        <Button
+          type="button"
+          variant="ghost"
+          aria-expanded={showBuildInfo}
+          onClick={() => setShowBuildInfo((visible) => !visible)}
+        >
+          {showBuildInfo ? 'Hide build details' : 'Show build details'}
+        </Button>
+        {showBuildInfo && (
+          <Suspense fallback={<p role="status">Loading build details…</p>}>
+            <BuildInfoPanel />
+          </Suspense>
+        )}
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] gap-4">
         <Card>
