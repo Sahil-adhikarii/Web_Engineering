@@ -43,7 +43,20 @@ export default function Users() {
     );
   };
 
-  if (isPending) return <p role="status">Loading users…</p>;
+  if (isPending) {
+    return (
+      <section aria-busy="true" aria-label="Loading users" className="min-h-96 space-y-4">
+        <div className="h-10 w-40 animate-pulse rounded-card bg-line" />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[0, 1, 2].map((item) => (
+            <Card key={item} className="h-24 animate-pulse">
+              <span className="sr-only">Loading user</span>
+            </Card>
+          ))}
+        </div>
+      </section>
+    );
+  }
 
   if (isError) {
     return (

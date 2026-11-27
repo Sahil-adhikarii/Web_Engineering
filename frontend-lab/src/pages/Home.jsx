@@ -16,6 +16,18 @@ export default function Home() {
           <h1 className="text-4xl font-bold md:text-5xl">Frontend Lab</h1>
           <p className="mt-4 text-lg text-muted">React 19, React Router, Context, custom hooks, and a responsive design system.</p>
         </div>
+        <img
+          className="aspect-[3/2] w-full max-w-md rounded-card object-cover md:w-[26rem]"
+          src="/hero-800.webp"
+          srcSet="/hero-480.webp 480w,
+                  /hero-800.webp 800w,
+                  /hero-1200.webp 1200w"
+          sizes="(min-width: 64rem) 1024px, 100vw"
+          width="1200"
+          height="800"
+          fetchPriority="high"
+          alt="Developer workspace with laptop"
+        />
         <Link to="/users">
           <Button>Explore users</Button>
         </Link>
